@@ -56,10 +56,11 @@ Photographs help enormously for mechanical and wiring problems.
    npm run test
    npm run build
    ```
-5. For documentation, confirm the manual still builds without warnings:
+5. For documentation, confirm the manual builds without warnings and generated tables are up to date:
    ```bash
    pip install -r requirements.txt
-   python -m sphinx -b html source _build/html
+   python tools/quantity_planner.py --check
+   python -m sphinx -W --keep-going -b html source _build/html
    ```
 
 Some repositories use Git submodules. Clone with `--recurse-submodules`, and note that a submodule pointer change is a real change that needs review like any other.
@@ -75,8 +76,7 @@ Open-BEATBox uses layer-specific open licences, so a contribution is licensed un
 | Layer | Licence |
 | --- | --- |
 | Hardware | CERN-OHL-S-2.0 |
-| Firmware | GPL-3.0 |
-| Software and website | AGPL-3.0 |
+| Software, module firmware and website | AGPL-3.0-or-later |
 | Documentation | CC-BY-4.0 |
 
 By opening a pull request you confirm you have the right to contribute the material and are doing so under that repository's licence. If you are contributing work owned by an employer or institution, check first.
