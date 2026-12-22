@@ -28,21 +28,21 @@ Each layer lives in its own repository under the open licence that suits it.
 | Repository | Contents | Licence |
 | --- | --- | --- |
 | **[Open-BeatBox_Hardware](https://github.com/Open-BeatBox/Open-BeatBox_Hardware)** | CAD, enclosure, PCB and mechanical design files (V2 and V3), with print- and laser-ready exports | CERN-OHL-S-2.0 |
-| **[Open-BeatBox_Firmware](https://github.com/Open-BeatBox/Open-BeatBox_Firmware)** | Placeholder for stand-alone firmware releases; the module firmware lives in `Open-BeatBox_Software/micropython` | GPL-3.0 |
+| **[Open-BeatBox_Firmware](https://github.com/Open-BeatBox/Open-BeatBox_Firmware)** | Pointer repository only; the module firmware lives in `Open-BeatBox_Software/micropython` | Pointer only (source is AGPL-3.0-or-later in Software) |
 | **[Open-BeatBox_Software](https://github.com/Open-BeatBox/Open-BeatBox_Software)** | PC application (Qt), data acquisition and experiment control, module firmware (MicroPython) | AGPL-3.0-or-later |
-| **[Open-BeatBox_Documentation](https://github.com/Open-BeatBox/Open-BeatBox_Documentation)** | Source of the technical manual, the module assembly guides and the master BOM (`source/build/assembly-tutorials`), technical notes and media | CC-BY-4.0 |
-| **[Open-BeatBox.github.io](https://github.com/Open-BeatBox/Open-BeatBox.github.io)** | The public website and its build pipeline | AGPL-3.0 |
+| **[Open-BeatBox_Documentation](https://github.com/Open-BeatBox/Open-BeatBox_Documentation)** | Source of the technical manual, the module assembly guides, the master BOM (`source/build/assembly-tutorials`), technical notes and media | CC-BY-4.0 |
+| **[Open-BeatBox.github.io](https://github.com/Open-BeatBox/Open-BeatBox.github.io)** | The public website and its build pipeline | AGPL-3.0-or-later |
 
 ### How they fit together
 
-The website builds the manual at deploy time by pulling the documentation in as a submodule. The engineering repositories stand alone.
+The website builds the manual and interactive assembly checklist at deploy time by pulling the documentation in as a submodule. The engineering repositories stand alone.
 
 ```mermaid
-flowchart TD
-  W["Open-BeatBox.github.io<br/>website + CI"] -->|submodule| D["Open-BeatBox_Documentation<br/>manual source"]
-  W -.->|links to| H["Open-BeatBox_Hardware"]
-  W -.->|links to| F["Open-BeatBox_Firmware (pointer)"]
-  W -.->|links to| S["Open-BeatBox_Software"]
+flowchart LR
+  W["Open-BeatBox.github.io<br/>website + CI"] -->|submodule| D["Open-BeatBox_Documentation<br/>manual + BOM + tutorials"]
+  W -.->|links to| H["Open-BeatBox_Hardware<br/>CAD + KiCad PCBs"]
+  W -.->|links to| S["Open-BeatBox_Software<br/>PC app + RP2040 firmware"]
+  F["Open-BeatBox_Firmware<br/>(pointer)"] -.->|points to| S
 ```
 
 Clone the website with `git clone --recurse-submodules`, or the documentation alone if you only want the manual.
@@ -79,8 +79,7 @@ Each release of the Hardware, Software and Documentation repositories is archive
 Open-BEATBox uses layer-specific open licences, so each part carries terms appropriate to its medium:
 
 - **Hardware** — CERN-OHL-S-2.0 (strongly reciprocal open hardware)
-- **Firmware** — GPL-3.0
-- **Software and website** — AGPL-3.0
+- **Software, module firmware and website** — AGPL-3.0-or-later (`Open-BeatBox_Firmware` is a pointer repository only)
 - **Documentation** — CC-BY-4.0
 
 Each repository's own `LICENSE` file is authoritative for that layer.
